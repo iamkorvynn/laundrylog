@@ -18,32 +18,35 @@ class StatusBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = LaundryColors.of(context).forStatus(status);
-    return AnimatedContainer(
-      duration: Motion.of(context, Motion.fast),
-      padding: EdgeInsets.symmetric(
-        horizontal: compact ? 8 : 10,
-        vertical: compact ? 4 : 5,
-      ),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.13),
-        borderRadius: BorderRadius.circular(99),
-        border: Border.all(color: color.withValues(alpha: 0.25)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(status.filledIcon, size: compact ? 13 : 14, color: color),
-          const SizedBox(width: 5),
-          Text(
-            status.label,
-            style: TextStyle(
-              fontSize: compact ? 11 : 12,
-              fontWeight: FontWeight.w700,
-              color: color,
-              letterSpacing: 0.1,
+    return Semantics(
+      label: 'Status: ${status.label}',
+      child: AnimatedContainer(
+        duration: Motion.of(context, Motion.fast),
+        padding: EdgeInsets.symmetric(
+          horizontal: compact ? 8 : 10,
+          vertical: compact ? 4 : 5,
+        ),
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: 0.13),
+          borderRadius: BorderRadius.circular(99),
+          border: Border.all(color: color.withValues(alpha: 0.25)),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(status.filledIcon, size: compact ? 13 : 14, color: color),
+            const SizedBox(width: 5),
+            Text(
+              status.label,
+              style: TextStyle(
+                fontSize: compact ? 11 : 12,
+                fontWeight: FontWeight.w700,
+                color: color,
+                letterSpacing: 0.1,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -110,29 +113,34 @@ class _OverdueBadgeState extends State<OverdueBadge>
       );
     }
 
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-      decoration: BoxDecoration(
-        color: overdueColor.withValues(alpha: 0.13),
-        borderRadius: BorderRadius.circular(99),
-        border: Border.all(color: overdueColor.withValues(alpha: 0.35)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          dot,
-          const SizedBox(width: 5),
-          Icon(PhosphorIconsBold.warning, size: 11, color: overdueColor),
-          const SizedBox(width: 4),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w700,
-              color: overdueColor,
+    return Semantics(
+      label: widget.overdueDays <= 1
+          ? '1 day overdue'
+          : '${widget.overdueDays} days overdue',
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+        decoration: BoxDecoration(
+          color: overdueColor.withValues(alpha: 0.13),
+          borderRadius: BorderRadius.circular(99),
+          border: Border.all(color: overdueColor.withValues(alpha: 0.35)),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            dot,
+            const SizedBox(width: 5),
+            Icon(PhosphorIconsBold.warning, size: 11, color: overdueColor),
+            const SizedBox(width: 4),
+            Text(
+              label,
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                color: overdueColor,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

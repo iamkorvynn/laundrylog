@@ -141,15 +141,18 @@ class _AnimatedEmptyStateState extends State<AnimatedEmptyState>
       ],
     );
 
-    return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
-        child: reduced
-            ? column
-            : column
-                .animate()
-                .fadeIn(duration: Motion.standard, curve: Motion.easeOut)
-                .slideY(begin: 0.06, end: 0, duration: Motion.standard),
+    return Semantics(
+      container: true,
+      child: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
+          child: reduced
+              ? column
+              : column
+                  .animate()
+                  .fadeIn(duration: Motion.standard, curve: Motion.easeOut)
+                  .slideY(begin: 0.06, end: 0, duration: Motion.standard),
+        ),
       ),
     );
   }

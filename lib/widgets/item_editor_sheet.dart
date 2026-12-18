@@ -195,14 +195,17 @@ class _ItemEditorSheetState extends State<_ItemEditorSheet> {
                           ),
                           SizedBox(
                             width: 38,
-                            child: Text(
-                              '$_count',
-                              textAlign: TextAlign.center,
-                              style: theme.textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.w800,
-                                fontFeatures: const [
-                                  FontFeature.tabularFigures(),
-                                ],
+                            child: Semantics(
+                              label: 'Quantity: $_count',
+                              child: Text(
+                                '$_count',
+                                textAlign: TextAlign.center,
+                                style: theme.textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.w800,
+                                  fontFeatures: const [
+                                    FontFeature.tabularFigures(),
+                                  ],
+                                ),
                               ),
                             ),
                           ),

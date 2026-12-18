@@ -48,13 +48,17 @@ class _MonthlySpendBarChartState extends State<MonthlySpendBarChart> {
               ? Row(
                   key: ValueKey('sel-${selected.month.toIso8601String()}'),
                   children: [
-                    Text(
-                      LaundryFormatters.monthYear(selected.month),
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        fontWeight: FontWeight.w700,
+                    Expanded(
+                      child: Text(
+                        LaundryFormatters.monthYear(selected.month),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
-                    const Spacer(),
+                    const SizedBox(width: 8),
                     Text(
                       '${LaundryFormatters.currency(selected.totalSpend, widget.currencySymbol)} · ${LaundryFormatters.bagCount(selected.bagCount)}',
                       style: theme.textTheme.labelLarge?.copyWith(
@@ -68,13 +72,17 @@ class _MonthlySpendBarChartState extends State<MonthlySpendBarChart> {
               : Row(
                   key: const ValueKey('hint'),
                   children: [
-                    Text(
-                      'Tap a bar for monthly breakdown',
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: scheme.onSurfaceVariant,
+                    Expanded(
+                      child: Text(
+                        'Tap a bar for monthly breakdown',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: scheme.onSurfaceVariant,
+                        ),
                       ),
                     ),
-                    const Spacer(),
+                    const SizedBox(width: 8),
                     Text(
                       'Peak ${LaundryFormatters.currency(maxVal, widget.currencySymbol)}',
                       style: theme.textTheme.labelSmall?.copyWith(

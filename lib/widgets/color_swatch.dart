@@ -20,13 +20,16 @@ class ColorSwatchDot extends StatelessWidget {
         ? Theme.of(context).colorScheme.outline.withValues(alpha: 0.45)
         : Colors.black.withValues(alpha: 0.12);
 
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: fill,
-        border: Border.all(color: borderColor, width: 1),
+    return Semantics(
+      label: colorName.trim().isEmpty ? 'Unknown colour' : colorName.trim(),
+      child: Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: fill,
+          border: Border.all(color: borderColor, width: 1),
+        ),
       ),
     );
   }
@@ -53,46 +56,50 @@ class ColorSwatchRow extends StatelessWidget {
     final overlap = dotSize * 0.68;
     final width = dotSize + (visible.length - 1) * overlap;
 
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        SizedBox(
-          width: width,
-          height: dotSize,
-          child: Stack(
-            children: [
-              for (var i = 0; i < visible.length; i++)
-                Positioned(
-                  left: i * overlap,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: Theme.of(context).colorScheme.surface,
-                        width: 1.5,
+    return Semantics(
+      label: 'Colours: ${colorNames.join(', ')}',
+      excludeSemantics: true,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox(
+            width: width,
+            height: dotSize,
+            child: Stack(
+              children: [
+                for (var i = 0; i < visible.length; i++)
+                  Positioned(
+                    left: i * overlap,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: Theme.of(context).colorScheme.surface,
+                          width: 1.5,
+                        ),
+                      ),
+                      child: ColorSwatchDot(
+                        colorName: visible[i],
+                        size: dotSize - 3,
                       ),
                     ),
-                    child: ColorSwatchDot(
-                      colorName: visible[i],
-                      size: dotSize - 3,
-                    ),
                   ),
-                ),
-            ],
-          ),
-        ),
-        if (overflow > 0) ...[
-          const SizedBox(width: 4),
-          Text(
-            '+$overflow',
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w600,
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ],
             ),
           ),
+          if (overflow > 0) ...[
+            const SizedBox(width: 4),
+            Text(
+              '+$overflow',
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ],
         ],
-      ],
+      ),
     );
   }
 }

@@ -16,3 +16,15 @@ LaundryLog intentionally starts completely empty with no demo, seed, or sample r
 - **Stats & Analytics**: Monthly bag count and month-over-month delta, average turnaround days, spend this month, total spend, interactive 6-month spend bar chart, pipeline donut chart, top garment types, top colours, and cost per bag/item.
 - **Settings**: Light/Dark/System theme modes with animated cross-fade, 6 curated accent palettes, currency selection (`₹`, `$`, `€`, `£`), default turnaround days, default vendor, reminder defaults, replay onboarding, and double-confirmed data wipe.
 - **Safety & Ergonomics**: Form validation with shake feedback, confirmation dialogs on delete, undo snackbars after deleting a bag, and no `Form` nested inside a `ListView`.
+
+## Screens
+
+1. **SplashScreen**: Branded launch screen displaying the LaundryLog washing-machine emblem, title, and tagline while SQLite and notifications initialize.
+2. **OnboardingScreen**: 3-page skippable first-launch walkthrough introducing bag tracking, pickup reminders, and spend/turnaround analytics.
+3. **AppShell**: Material 3 bottom `NavigationBar` hosting **Bags**, **History**, **Stats**, and **Settings** with a contextual extended **New bag** FAB (shown on Bags and History).
+4. **BagsScreen**: Active laundry dashboard with summary metric tiles (Active, Ready, Overdue, This month), live search, horizontal status/overdue filter chips, sort sheet, pull-to-refresh, swipe-to-delete with undo, and skeleton shimmer loading state.
+5. **BagFormScreen**: Create/edit bag form (`Form` inside `SingleChildScrollView`) with turnaround presets (`+1` to `+7` days), pipeline stage chips, dynamic garment list backed by a spring bottom sheet, reminder switch/time picker, and notes.
+6. **BagDetailScreen**: Full bag inspection with overdue alert banner, interactive pipeline stepper, next-stage action button, dates/turnaround/reminder breakdown, garment list with average cost per item, notes, chronological status history timeline, duplicate, edit, and delete with undo.
+7. **HistoryScreen**: Monthly grouped archive of collected bags with search, date-range filters, sorting, and one-tap **Re-wash** duplication.
+8. **StatsScreen**: 2×2 animated metric grid, interactive 6-month spend bar chart, pipeline breakdown donut chart with animated progress bars, most washed items, top garment colours, and unit cost summary.
+9. **SettingsScreen**: Persisted appearance, defaults, reminders, local storage summary, replay onboarding, and double-confirmed clear-all action.

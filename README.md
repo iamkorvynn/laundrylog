@@ -95,3 +95,29 @@ test/
 flutter pub get
 flutter run
 ```
+
+## Quality Checks & Tests
+
+```bash
+flutter analyze
+flutter test
+```
+
+The test suite includes 500+ unit, SQLite integration (`sqflite_common_ffi`), controller, accessibility semantics, dark-mode, compact-viewport, widget, and end-to-end journey tests.
+
+## Building a Release APK
+
+```bash
+JAVA_HOME=~/workspace/android-sdk/jdk17 \
+JAVA_TOOL_OPTIONS=-Djava.net.preferIPv4Stack=true \
+GRADLE_USER_HOME=~/workspace/overnight-8-apps/.gradle-home \
+flutter build apk --release
+```
+
+Output APK: `build/app/outputs/flutter-apk/app-release.apk`
+
+Android manifest includes `INTERNET`, `VIBRATE`, `POST_NOTIFICATIONS`, and `RECEIVE_BOOT_COMPLETED` along with scheduled notification receivers and core library desugaring for `flutter_local_notifications`.
+
+## Privacy
+
+LaundryLog is strictly offline-first. No accounts, analytics SDKs, or cloud servers are used — all bags, items, history, and preferences live locally in SQLite on your device.

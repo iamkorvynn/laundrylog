@@ -263,36 +263,41 @@ class _MonthGroupHeader extends StatelessWidget {
     final colors = LaundryColors.of(context);
     final total = bags.fold<double>(0.0, (sum, b) => sum + b.cost);
 
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        color: colors.subtleSurface,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Row(
-        children: [
-          Icon(
-            PhosphorIconsRegular.calendar,
-            size: 15,
-            color: scheme.primary,
-          ),
-          const SizedBox(width: 8),
-          Text(
-            LaundryFormatters.monthYear(month),
-            style: theme.textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.w700,
+    return Semantics(
+      header: true,
+      label:
+          '${LaundryFormatters.monthYear(month)}, ${LaundryFormatters.bagCount(bags.length)}, total ${LaundryFormatters.currency(total, currencySymbol)}',
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: colors.subtleSurface,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Row(
+          children: [
+            Icon(
+              PhosphorIconsRegular.calendar,
+              size: 15,
+              color: scheme.primary,
             ),
-          ),
-          const Spacer(),
-          Text(
-            '${LaundryFormatters.bagCount(bags.length)} · ${LaundryFormatters.currency(total, currencySymbol)}',
-            style: theme.textTheme.labelMedium?.copyWith(
-              color: scheme.onSurfaceVariant,
-              fontWeight: FontWeight.w700,
-              fontFeatures: const [FontFeature.tabularFigures()],
+            const SizedBox(width: 8),
+            Text(
+              LaundryFormatters.monthYear(month),
+              style: theme.textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
             ),
-          ),
-        ],
+            const Spacer(),
+            Text(
+              '${LaundryFormatters.bagCount(bags.length)} · ${LaundryFormatters.currency(total, currencySymbol)}',
+              style: theme.textTheme.labelMedium?.copyWith(
+                color: scheme.onSurfaceVariant,
+                fontWeight: FontWeight.w700,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

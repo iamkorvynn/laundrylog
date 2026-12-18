@@ -31,43 +31,47 @@ class StatusDonutChart extends StatelessWidget {
         ),
     ];
 
-    return SizedBox(
-      width: size,
-      height: size,
-      child: TweenAnimationBuilder<double>(
-        tween: Tween<double>(begin: 0, end: 1),
-        duration: Motion.of(context, Motion.chart),
-        curve: Motion.easeOut,
-        builder: (context, progress, child) {
-          return CustomPaint(
-            painter: _DonutPainter(
-              segments: segments,
-              total: total.toDouble(),
-              progress: progress,
-              strokeWidth: strokeWidth,
-              trackColor: scheme.surfaceContainerHigh,
+    return Semantics(
+      label:
+          'Pipeline breakdown: $total total ${total == 1 ? 'bag' : 'bags'}',
+      child: SizedBox(
+        width: size,
+        height: size,
+        child: TweenAnimationBuilder<double>(
+          tween: Tween<double>(begin: 0, end: 1),
+          duration: Motion.of(context, Motion.chart),
+          curve: Motion.easeOut,
+          builder: (context, progress, child) {
+            return CustomPaint(
+              painter: _DonutPainter(
+                segments: segments,
+                total: total.toDouble(),
+                progress: progress,
+                strokeWidth: strokeWidth,
+                trackColor: scheme.surfaceContainerHigh,
+              ),
+              child: child,
+            );
+          },
+          child: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  '$total',
+                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                ),
+                Text(
+                  total == 1 ? 'bag' : 'bags',
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                ),
+              ],
             ),
-            child: child,
-          );
-        },
-        child: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                '$total',
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.w800,
-                      fontFeatures: const [FontFeature.tabularFigures()],
-                    ),
-              ),
-              Text(
-                total == 1 ? 'bag' : 'bags',
-                style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: scheme.onSurfaceVariant,
-                    ),
-              ),
-            ],
           ),
         ),
       ),

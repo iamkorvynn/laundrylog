@@ -51,4 +51,5 @@ app.*.map.json
 
 # Local prompt/runner scripts
 ANTIGRAVITY_PROMPT.md
+RESUME_PROMPT.md
 run-agy.py

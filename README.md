@@ -45,3 +45,10 @@ All motion respects `MediaQuery.disableAnimations` (reduced motion) via `lib/cor
 | **HistoryScreen** | Staggered fade+slide entrances on monthly bag cards, `AnimatedEmptyState` for empty/filtered views, spring sort sheet, and `LaundryPageRoute` detail push. |
 | **StatsScreen** | Staggered section fade+slide entrances, `AnimatedIntCounter`, `AnimatedDecimalCounter`, and `AnimatedCurrencyCounter` KPIs, custom-painted `MonthlySpendBarChart` bars animating up with `AnimatedSwitcher` detail header on tap, animated `StatusDonutChart` sweep ring, and `AnimatedProgressBar` breakdowns. |
 | **SettingsScreen** | `AnimatedContainer` selection pills on accent swatches with `PressScale`, `AnimatedSwitcher` scale+fade on default turnaround day counter, smooth theme cross-fade on Light/Dark/System change, and spring-animated double-confirmation dialogs for clearing local data. |
+
+## Icons & Accessibility
+
+- **Single Icon Set (Phosphor Icons)**: Bundled TTF fonts (`Phosphor.ttf`, `Phosphor-Fill.ttf`, `Phosphor-Bold.ttf`) with direct `const IconData` declarations in `lib/core/phosphor_icons.dart` for reliable compilation on modern Flutter SDKs.
+- **Reduced Motion**: Every duration resolves via `Motion.of(context, duration)` and ambient loops (shimmer, overdue pulse, empty-state float) disable automatically when `disableAnimations` is active.
+- **Screen Reader Semantics**: Descriptive `Semantics` labels cover status badges, overdue indicators, colour swatches, donut/bar charts, interactive pipeline nodes, month headers, quantity steppers, progress bars, loading skeletons, snackbar live regions, and dialogs.
+- **Responsive Narrow Viewports**: Compact `360×640` overflow regression tests verify layouts adapt cleanly on small Android screens.

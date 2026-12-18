@@ -19,7 +19,11 @@ Future<bool> showConfirmDialog(
       final scheme = theme.colorScheme;
       final accent = isDestructive ? scheme.error : scheme.primary;
 
-      return AlertDialog(
+      return Semantics(
+        scopesRoute: true,
+        explicitChildNodes: true,
+        label: title,
+        child: AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
         icon: Container(
           width: 48,
@@ -70,6 +74,7 @@ Future<bool> showConfirmDialog(
             ],
           ),
         ],
+      ),
       );
     },
   );

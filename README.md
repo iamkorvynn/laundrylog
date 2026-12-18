@@ -81,3 +81,17 @@ lib/
 test/
   core/ data/ helpers/ models/ screens/ services/ state/ theme/ widgets/
 ```
+
+## Getting Started
+
+### Prerequisites
+
+- Flutter SDK (with Dart `^3.14.0`)
+- Android SDK & JDK 17 for Android builds
+
+### Run Locally
+
+```bash
+flutter pub get
+flutter run
+```

@@ -52,3 +52,14 @@ All motion respects `MediaQuery.disableAnimations` (reduced motion) via `lib/cor
 - **Reduced Motion**: Every duration resolves via `Motion.of(context, duration)` and ambient loops (shimmer, overdue pulse, empty-state float) disable automatically when `disableAnimations` is active.
 - **Screen Reader Semantics**: Descriptive `Semantics` labels cover status badges, overdue indicators, colour swatches, donut/bar charts, interactive pipeline nodes, month headers, quantity steppers, progress bars, loading skeletons, snackbar live regions, and dialogs.
 - **Responsive Narrow Viewports**: Compact `360×640` overflow regression tests verify layouts adapt cleanly on small Android screens.
+
+## Local SQLite Schema
+
+Stored entirely on-device in `laundrylog.db` (version 1) with `PRAGMA foreign_keys = ON` and `ON DELETE CASCADE`:
+
+- `bags`: `id`, `bag_code`, `title`, `vendor_name`, `drop_off_date`, `expected_return_date`, `collected_date`, `status`, `cost`, `notes`, `reminder_enabled`, `reminder_time`, `created_at`, `updated_at`
+- `bag_items`: `id`, `bag_id` (FK → `bags.id`), `item_type`, `count`, `color`, `notes`
+- `status_history`: `id`, `bag_id` (FK → `bags.id`), `from_status`, `to_status`, `changed_at`
+- `app_settings`: `key` (PK), `value`
+
+Indexes on `bags(status)`, `bags(drop_off_date)`, `bag_items(bag_id)`, and `status_history(bag_id)` keep filtering and history loading fast.

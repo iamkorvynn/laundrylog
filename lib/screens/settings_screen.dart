@@ -235,11 +235,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               icon: const Icon(PhosphorIconsBold.minus, size: 15),
                               tooltip: 'Decrease turnaround',
                             ),
-                            Text(
-                              '${settings.defaultTurnaroundDays}d',
-                              style: const TextStyle(
-                                fontWeight: FontWeight.w800,
-                                fontFeatures: [FontFeature.tabularFigures()],
+                            Semantics(
+                              label: 'Turnaround days: ${settings.defaultTurnaroundDays}',
+                              child: AnimatedSwitcher(
+                                duration: Motion.of(context, Motion.fast),
+                                transitionBuilder: (child, anim) => ScaleTransition(
+                                  scale: anim,
+                                  child: FadeTransition(opacity: anim, child: child),
+                                ),
+                                child: Text(
+                                  '${settings.defaultTurnaroundDays}d',
+                                  key: ValueKey('turn-${settings.defaultTurnaroundDays}'),
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w800,
+                                    fontFeatures: [FontFeature.tabularFigures()],
+                                  ),
+                                ),
                               ),
                             ),
                             IconButton(
@@ -467,7 +478,11 @@ class _AccentSwatch extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    return PressScale(
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: '${palette.label} accent colour',
+      child: PressScale(
       onTap: onTap,
       pressedScale: 0.92,
       child: AnimatedContainer(
@@ -513,6 +528,7 @@ class _AccentSwatch extends StatelessWidget {
           ],
         ),
       ),
+    ),
     );
   }
 }

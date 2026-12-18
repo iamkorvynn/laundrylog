@@ -92,6 +92,7 @@ class _AppShellState extends State<AppShell> {
         child: IgnorePointer(
           ignoring: !showFab,
           child: FloatingActionButton.extended(
+            tooltip: 'Create new laundry bag',
             onPressed: _openCreateBag,
             icon: const Icon(PhosphorIconsBold.plus, size: 19),
             label: const Text('New bag'),

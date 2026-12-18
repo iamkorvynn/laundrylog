@@ -50,35 +50,39 @@ class _SkeletonShimmerListState extends State<SkeletonShimmerList>
     final base = scheme.surfaceContainerHigh;
     final highlight = scheme.surfaceContainerLowest;
 
-    return ListView.separated(
-      padding: widget.padding,
-      physics: const NeverScrollableScrollPhysics(),
-      itemCount: widget.itemCount,
-      separatorBuilder: (_, _) => const SizedBox(height: 12),
-      itemBuilder: (context, index) {
-        final card = _SkeletonBagCard(base: base, highlight: highlight);
-        final ctrl = _controller;
-        if (ctrl == null) return card;
-        return AnimatedBuilder(
-          animation: ctrl,
-          builder: (context, child) {
-            return ShaderMask(
-              blendMode: BlendMode.srcATop,
-              shaderCallback: (bounds) {
-                final slide = (ctrl.value * 2.0) - 0.5;
-                return LinearGradient(
-                  begin: Alignment(-1.0 + slide, -0.2),
-                  end: Alignment(0.2 + slide, 0.2),
-                  colors: [base, highlight.withValues(alpha: 0.7), base],
-                  stops: const [0.1, 0.5, 0.9],
-                ).createShader(bounds);
-              },
-              child: child,
-            );
-          },
-          child: card,
-        );
-      },
+    return Semantics(
+      label: 'Loading laundry bags',
+      excludeSemantics: true,
+      child: ListView.separated(
+        padding: widget.padding,
+        physics: const NeverScrollableScrollPhysics(),
+        itemCount: widget.itemCount,
+        separatorBuilder: (_, _) => const SizedBox(height: 12),
+        itemBuilder: (context, index) {
+          final card = _SkeletonBagCard(base: base, highlight: highlight);
+          final ctrl = _controller;
+          if (ctrl == null) return card;
+          return AnimatedBuilder(
+            animation: ctrl,
+            builder: (context, child) {
+              return ShaderMask(
+                blendMode: BlendMode.srcATop,
+                shaderCallback: (bounds) {
+                  final slide = (ctrl.value * 2.0) - 0.5;
+                  return LinearGradient(
+                    begin: Alignment(-1.0 + slide, -0.2),
+                    end: Alignment(0.2 + slide, 0.2),
+                    colors: [base, highlight.withValues(alpha: 0.7), base],
+                    stops: const [0.1, 0.5, 0.9],
+                  ).createShader(bounds);
+                },
+                child: child,
+              );
+            },
+            child: card,
+          );
+        },
+      ),
     );
   }
 }

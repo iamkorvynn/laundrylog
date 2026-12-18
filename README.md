@@ -28,3 +28,20 @@ LaundryLog intentionally starts completely empty with no demo, seed, or sample r
 7. **HistoryScreen**: Monthly grouped archive of collected bags with search, date-range filters, sorting, and one-tap **Re-wash** duplication.
 8. **StatsScreen**: 2×2 animated metric grid, interactive 6-month spend bar chart, pipeline breakdown donut chart with animated progress bars, most washed items, top garment colours, and unit cost summary.
 9. **SettingsScreen**: Persisted appearance, defaults, reminders, local storage summary, replay onboarding, and double-confirmed clear-all action.
+
+## Animations Per Screen
+
+All motion respects `MediaQuery.disableAnimations` (reduced motion) via `lib/core/motion.dart` and gates infinite ambient loops with `Motion.allowLoops(context)` so widget tests using `pumpAndSettle()` never hang.
+
+| Screen / Shell | Animations |
+| --- | --- |
+| **Root / Theme (`LaundryLogApp`)** | `AnimatedSwitcher` fade between Splash, Onboarding, and `AppShell`; Material 3 light/dark & accent cross-fade (`themeAnimationDuration: 350ms`). |
+| **SplashScreen** | Spring scale-in (`easeOutBack`) + fade on emblem, staggered fade + vertical slide on title and tagline via `flutter_animate`. |
+| **OnboardingScreen** | Smooth `PageView` transitions, animated pill page indicators (`AnimatedContainer`), spring scale-in illustration art, staggered copy fade/slide, and tactile `PressScale` CTA. |
+| **AppShell** | Fade-through + subtle horizontal slide (`AnimatedSwitcher`) across tabs; spring `AnimatedScale` show/hide on the extended **New bag** FAB; `LaundryPageRoute` fade+slide navigation transitions. |
+| **BagsScreen** | `SkeletonShimmerList` sweep while loading (loop-gated), staggered card fade+slide entrances (`flutter_animate`), `AnimatedIntCounter` and `AnimatedCurrencyCounter` summary tiles, pulsing `OverdueBadge` dot (loop-gated), `CompactPipelineBar` fill transitions, tactile `PressScale` cards/buttons, `AnimatedEmptyState` with gentle float (loop-gated), and spring-animated sort sheet/confirm dialogs. |
+| **BagFormScreen** | Fullscreen dialog slide-up route (`LaundryPageRoute`), spring bottom sheet (`showSpringModalBottomSheet`) for garment item editing, `PressScale` date tiles and colour chips, `AnimatedContainer` swatch selection, and finite horizontal `ShakeOnTrigger` on validation errors. |
+| **BagDetailScreen** | Staggered card fade+slide entrances (`flutter_animate`), interactive `StatusPipelineStepper` node size/colour/shadow transitions with `AnimatedSwitcher` checkmark icons, spring confirm dialog on delete, and animated feedback snackbars. |
+| **HistoryScreen** | Staggered fade+slide entrances on monthly bag cards, `AnimatedEmptyState` for empty/filtered views, spring sort sheet, and `LaundryPageRoute` detail push. |
+| **StatsScreen** | Staggered section fade+slide entrances, `AnimatedIntCounter`, `AnimatedDecimalCounter`, and `AnimatedCurrencyCounter` KPIs, custom-painted `MonthlySpendBarChart` bars animating up with `AnimatedSwitcher` detail header on tap, animated `StatusDonutChart` sweep ring, and `AnimatedProgressBar` breakdowns. |
+| **SettingsScreen** | `AnimatedContainer` selection pills on accent swatches with `PressScale`, `AnimatedSwitcher` scale+fade on default turnaround day counter, smooth theme cross-fade on Light/Dark/System change, and spring-animated double-confirmation dialogs for clearing local data. |

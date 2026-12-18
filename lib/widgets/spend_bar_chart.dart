@@ -146,40 +146,46 @@ class _ChartBarColumn extends StatelessWidget {
             ? scheme.primary.withValues(alpha: 0.85)
             : scheme.primary.withValues(alpha: 0.35);
 
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 5),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: [
-            Expanded(
-              child: CustomPaint(
-                painter: _RoundedBarPainter(
-                  fraction: ratio * progress,
-                  barColor: barColor,
-                  trackColor: scheme.surfaceContainerHigh,
-                  showHighlight: isSelected,
-                  highlightColor: scheme.primary,
+    return Semantics(
+      button: true,
+      selected: isSelected,
+      label:
+          '${LaundryFormatters.monthYear(point.month)}: ${LaundryFormatters.bagCount(point.bagCount)}',
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 5),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              Expanded(
+                child: CustomPaint(
+                  painter: _RoundedBarPainter(
+                    fraction: ratio * progress,
+                    barColor: barColor,
+                    trackColor: scheme.surfaceContainerHigh,
+                    showHighlight: isSelected,
+                    highlightColor: scheme.primary,
+                  ),
+                  child: const SizedBox.expand(),
                 ),
-                child: const SizedBox.expand(),
               ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              LaundryFormatters.shortMonth(point.month),
-              style: TextStyle(
-                fontSize: 11,
-                fontWeight: isSelected || isCurrentMonth
-                    ? FontWeight.w700
-                    : FontWeight.w500,
-                color: isSelected || isCurrentMonth
-                    ? scheme.onSurface
-                    : scheme.onSurfaceVariant,
+              const SizedBox(height: 8),
+              Text(
+                LaundryFormatters.shortMonth(point.month),
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: isSelected || isCurrentMonth
+                      ? FontWeight.w700
+                      : FontWeight.w500,
+                  color: isSelected || isCurrentMonth
+                      ? scheme.onSurface
+                      : scheme.onSurfaceVariant,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

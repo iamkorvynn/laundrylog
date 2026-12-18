@@ -3,8 +3,6 @@ import 'package:laundrylog/data/database_helper.dart';
 import 'package:laundrylog/data/laundry_repository.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
-import '../helpers/test_fakes.dart';
-
 void main() {
   setUpAll(() => sqfliteFfiInit());
 

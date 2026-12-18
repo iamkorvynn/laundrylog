@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:laundrylog/core/motion.dart';
 import 'package:laundrylog/models/app_settings.dart';
-import 'package:material_ui/material_ui.dart';
 
 import '../helpers/test_fakes.dart';
 

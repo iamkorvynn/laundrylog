@@ -281,13 +281,17 @@ class _MonthGroupHeader extends StatelessWidget {
               color: scheme.primary,
             ),
             const SizedBox(width: 8),
-            Text(
-              LaundryFormatters.monthYear(month),
-              style: theme.textTheme.titleSmall?.copyWith(
-                fontWeight: FontWeight.w700,
+            Expanded(
+              child: Text(
+                LaundryFormatters.monthYear(month),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
-            const Spacer(),
+            const SizedBox(width: 8),
             Text(
               '${LaundryFormatters.bagCount(bags.length)} · ${LaundryFormatters.currency(total, currencySymbol)}',
               style: theme.textTheme.labelMedium?.copyWith(

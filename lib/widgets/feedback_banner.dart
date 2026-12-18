@@ -22,18 +22,21 @@ void showFeedbackSnackBar(
     ..showSnackBar(
       SnackBar(
         duration: duration,
-        content: Row(
-          children: [
-            Icon(
-              isError
-                  ? PhosphorIconsFill.warningCircle
-                  : PhosphorIconsFill.checkCircle,
-              color: iconColor,
-              size: 19,
-            ),
-            const SizedBox(width: 10),
-            Expanded(child: Text(message)),
-          ],
+        content: Semantics(
+          liveRegion: true,
+          child: Row(
+            children: [
+              Icon(
+                isError
+                    ? PhosphorIconsFill.warningCircle
+                    : PhosphorIconsFill.checkCircle,
+                color: iconColor,
+                size: 19,
+              ),
+              const SizedBox(width: 10),
+              Expanded(child: Text(message)),
+            ],
+          ),
         ),
         action: actionLabel != null && onAction != null
             ? SnackBarAction(label: actionLabel, onPressed: onAction)

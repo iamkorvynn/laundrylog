@@ -50,47 +50,52 @@ Future<BagSortOption?> showSortSheet(
               ),
               const SizedBox(height: 10),
               for (final option in options)
-                InkWell(
-                  borderRadius: BorderRadius.circular(14),
-                  onTap: () => Navigator.of(sheetContext).pop(option),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 12,
-                    ),
-                    decoration: BoxDecoration(
-                      color: option == selected
-                          ? scheme.primaryContainer.withValues(alpha: 0.65)
-                          : Colors.transparent,
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(
-                          option == selected
-                              ? PhosphorIconsFill.checkCircle
-                              : PhosphorIconsRegular.circle,
-                          size: 20,
-                          color: option == selected
-                              ? scheme.primary
-                              : scheme.onSurfaceVariant,
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: Text(
-                            option.label,
-                            style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: option == selected
-                                  ? FontWeight.w700
-                                  : FontWeight.w500,
-                              color: option == selected
-                                  ? scheme.onSurface
-                                  : scheme.onSurfaceVariant,
+                Semantics(
+                  button: true,
+                  selected: option == selected,
+                  label: option.label,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(14),
+                    onTap: () => Navigator.of(sheetContext).pop(option),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 12,
+                      ),
+                      decoration: BoxDecoration(
+                        color: option == selected
+                            ? scheme.primaryContainer.withValues(alpha: 0.65)
+                            : Colors.transparent,
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            option == selected
+                                ? PhosphorIconsFill.checkCircle
+                                : PhosphorIconsRegular.circle,
+                            size: 20,
+                            color: option == selected
+                                ? scheme.primary
+                                : scheme.onSurfaceVariant,
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              option.label,
+                              style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: option == selected
+                                    ? FontWeight.w700
+                                    : FontWeight.w500,
+                                color: option == selected
+                                    ? scheme.onSurface
+                                    : scheme.onSurfaceVariant,
+                              ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 ),

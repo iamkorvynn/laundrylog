@@ -63,3 +63,21 @@ Stored entirely on-device in `laundrylog.db` (version 1) with `PRAGMA foreign_ke
 - `app_settings`: `key` (PK), `value`
 
 Indexes on `bags(status)`, `bags(drop_off_date)`, `bag_items(bag_id)`, and `status_history(bag_id)` keep filtering and history loading fast.
+
+## Project Structure
+
+```text
+lib/
+  main.dart                 # Wires SQLite repository and notification service
+  app.dart                  # LaundryLogApp root with animated theme cross-fade
+  core/                     # Motion, Phosphor icons, validators, formatters, filter, stats
+  data/                     # DatabaseHelper and transactional SqliteLaundryRepository
+  models/                   # LaundryStatus, BagItem, LaundryBag, StatusHistoryEntry, AppSettings, catalog
+  screens/                  # Splash, Onboarding, AppShell, Bags, BagForm, BagDetail, History, Stats, Settings
+  services/                 # PickupReminderService and LocalNotificationService
+  state/                    # AppController (ChangeNotifier) with undo and reminder sync
+  theme/                    # Material 3 AppTheme and LaundryColors extension
+  widgets/                  # Animated counters, charts, badges, pipeline, shimmer, sheets, dialogs, cards
+test/
+  core/ data/ helpers/ models/ screens/ services/ state/ theme/ widgets/
+```

@@ -135,33 +135,36 @@ class AnimatedProgressBar extends StatelessWidget {
     final clamped = value.clamp(0.0, 1.0);
     final resolvedTrack =
         trackColor ?? Theme.of(context).colorScheme.surfaceContainerHighest;
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(height),
-      child: SizedBox(
-        height: height,
-        width: double.infinity,
-        child: TweenAnimationBuilder<double>(
-          tween: Tween<double>(end: clamped),
-          duration: Motion.of(context, duration),
-          curve: Motion.easeOut,
-          builder: (context, animated, _) {
-            return Stack(
-              fit: StackFit.expand,
-              children: [
-                ColoredBox(color: resolvedTrack),
-                FractionallySizedBox(
-                  alignment: Alignment.centerLeft,
-                  widthFactor: animated,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: color,
-                      borderRadius: BorderRadius.circular(height),
+    return Semantics(
+      label: '${(clamped * 100).round()} percent',
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(height),
+        child: SizedBox(
+          height: height,
+          width: double.infinity,
+          child: TweenAnimationBuilder<double>(
+            tween: Tween<double>(end: clamped),
+            duration: Motion.of(context, duration),
+            curve: Motion.easeOut,
+            builder: (context, animated, _) {
+              return Stack(
+                fit: StackFit.expand,
+                children: [
+                  ColoredBox(color: resolvedTrack),
+                  FractionallySizedBox(
+                    alignment: Alignment.centerLeft,
+                    widthFactor: animated,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: color,
+                        borderRadius: BorderRadius.circular(height),
+                      ),
                     ),
                   ),
-                ),
-              ],
-            );
-          },
+                ],
+              );
+            },
+          ),
         ),
       ),
     );

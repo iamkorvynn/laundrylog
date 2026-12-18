@@ -142,8 +142,8 @@ class _AnimatedEmptyStateState extends State<AnimatedEmptyState>
     );
 
     return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 36),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
         child: reduced
             ? column
             : column

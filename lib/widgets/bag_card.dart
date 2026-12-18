@@ -43,10 +43,13 @@ class BagCard extends StatelessWidget {
         ? colors.overdue.withValues(alpha: 0.48)
         : colors.cardBorder;
 
-    return PressScale(
-      onTap: onTap,
-      pressedScale: 0.982,
-      child: Container(
+    return Semantics(
+      container: true,
+      label: '${bag.title}, ${bag.bagCode}, ${isOverdue ? 'overdue' : bag.status.label}',
+      child: PressScale(
+        onTap: onTap,
+        pressedScale: 0.982,
+        child: Container(
         decoration: BoxDecoration(
           color: scheme.surface,
           borderRadius: BorderRadius.circular(18),
@@ -272,6 +275,7 @@ class BagCard extends StatelessWidget {
             ),
           ],
         ),
+      ),
       ),
     );
   }

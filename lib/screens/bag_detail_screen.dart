@@ -1,3 +1,4 @@
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:material_ui/material_ui.dart';
 import '../core/formatters.dart';
 import '../core/motion.dart';
@@ -115,38 +116,45 @@ class BagDetailScreen extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(16, 6, 16, 40),
             children: [
               if (isOverdue)
-                Container(
-                  margin: const EdgeInsets.only(bottom: 12),
-                  padding: const EdgeInsets.all(13),
-                  decoration: BoxDecoration(
-                    color: colors.overdue.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(
-                      color: colors.overdue.withValues(alpha: 0.38),
-                    ),
-                  ),
-                  child: Row(
-                    children: [
-                      Icon(
-                        PhosphorIconsFill.warningCircle,
-                        color: colors.overdue,
-                        size: 20,
+                _animateSection(
+                  context,
+                  0,
+                  Container(
+                    margin: const EdgeInsets.only(bottom: 12),
+                    padding: const EdgeInsets.all(13),
+                    decoration: BoxDecoration(
+                      color: colors.overdue.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(
+                        color: colors.overdue.withValues(alpha: 0.38),
                       ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Text(
-                          '${LaundryFormatters.relativeDueLabel(bag, now)} · Expected back ${LaundryFormatters.fullDate(bag.expectedReturnDate)}',
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                            color: colors.overdue,
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(
+                          PhosphorIconsFill.warningCircle,
+                          color: colors.overdue,
+                          size: 20,
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            '${LaundryFormatters.relativeDueLabel(bag, now)} · Expected back ${LaundryFormatters.fullDate(bag.expectedReturnDate)}',
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                              color: colors.overdue,
+                            ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
-              Card(
+              _animateSection(
+                context,
+                1,
+                Card(
                 child: Padding(
                   padding: const EdgeInsets.all(18),
                   child: Column(
@@ -232,13 +240,17 @@ class BagDetailScreen extends StatelessWidget {
                   ),
                 ),
               ),
+              ),
               const SizedBox(height: 14),
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    children: [
-                      _DetailInfoRow(
+              _animateSection(
+                context,
+                2,
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      children: [
+                        _DetailInfoRow(
                         icon: PhosphorIconsRegular.calendarBlank,
                         label: 'Dropped off',
                         value: LaundryFormatters.fullDate(bag.dropOffDate),
@@ -281,6 +293,7 @@ class BagDetailScreen extends StatelessWidget {
                     ],
                   ),
                 ),
+              ),
               ),
               const SizedBox(height: 14),
               Card(
@@ -528,6 +541,20 @@ class BagDetailScreen extends StatelessWidget {
         );
       },
     );
+  }
+  Widget _animateSection(BuildContext context, int index, Widget child) {
+    if (Motion.isReduced(context)) return child;
+    final delayMs = (index * 50).clamp(0, 200);
+    return child
+        .animate()
+        .fadeIn(delay: Duration(milliseconds: delayMs), duration: Motion.standard)
+        .slideY(
+          begin: 0.04,
+          end: 0,
+          delay: Duration(milliseconds: delayMs),
+          duration: Motion.standard,
+          curve: Motion.easeOut,
+        );
   }
 }
 

@@ -13,25 +13,29 @@ class SplashScreen extends StatelessWidget {
     final scheme = theme.colorScheme;
     final reduced = Motion.isReduced(context);
 
-    Widget emblem = Container(
-      width: 96,
-      height: 96,
-      decoration: BoxDecoration(
-        color: scheme.primary,
-        borderRadius: BorderRadius.circular(28),
-        boxShadow: [
-          BoxShadow(
-            color: scheme.primary.withValues(alpha: 0.28),
-            blurRadius: 28,
-            offset: const Offset(0, 10),
+    Widget emblem = Semantics(
+      label: 'LaundryLog app logo',
+      image: true,
+      child: Container(
+        width: 96,
+        height: 96,
+        decoration: BoxDecoration(
+          color: scheme.primary,
+          borderRadius: BorderRadius.circular(28),
+          boxShadow: [
+            BoxShadow(
+              color: scheme.primary.withValues(alpha: 0.28),
+              blurRadius: 28,
+              offset: const Offset(0, 10),
+            ),
+          ],
+        ),
+        child: Center(
+          child: Icon(
+            PhosphorIconsFill.washingMachine,
+            size: 48,
+            color: scheme.onPrimary,
           ),
-        ],
-      ),
-      child: Center(
-        child: Icon(
-          PhosphorIconsFill.washingMachine,
-          size: 48,
-          color: scheme.onPrimary,
         ),
       ),
     );

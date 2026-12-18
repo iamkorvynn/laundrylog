@@ -130,66 +130,71 @@ class _PipelineNode extends StatelessWidget {
             ? accent
             : scheme.onSurfaceVariant;
 
-    return PressScale(
-      onTap: onTap,
-      pressedScale: 0.92,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          AnimatedContainer(
-            duration: Motion.of(context, Motion.standard),
-            curve: Motion.easeOut,
-            width: isCurrent ? 44 : 38,
-            height: isCurrent ? 44 : 38,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: bgColor,
-              border: Border.all(
-                color: filled
-                    ? accent.withValues(alpha: isCurrent ? 1.0 : 0.4)
-                    : Colors.transparent,
-                width: isCurrent ? 2.5 : 1.2,
+    return Semantics(
+      button: true,
+      selected: isCurrent,
+      label: '${status.label} stage${isCurrent ? ', current' : isCompleted ? ', completed' : ''}',
+      child: PressScale(
+        onTap: onTap,
+        pressedScale: 0.92,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AnimatedContainer(
+              duration: Motion.of(context, Motion.standard),
+              curve: Motion.easeOut,
+              width: isCurrent ? 44 : 38,
+              height: isCurrent ? 44 : 38,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: bgColor,
+                border: Border.all(
+                  color: filled
+                      ? accent.withValues(alpha: isCurrent ? 1.0 : 0.4)
+                      : Colors.transparent,
+                  width: isCurrent ? 2.5 : 1.2,
+                ),
+                boxShadow: isCurrent
+                    ? [
+                        BoxShadow(
+                          color: accent.withValues(alpha: 0.28),
+                          blurRadius: 12,
+                          offset: const Offset(0, 4),
+                        ),
+                      ]
+                    : null,
               ),
-              boxShadow: isCurrent
-                  ? [
-                      BoxShadow(
-                        color: accent.withValues(alpha: 0.28),
-                        blurRadius: 12,
-                        offset: const Offset(0, 4),
-                      ),
-                    ]
-                  : null,
-            ),
-            child: Center(
-              child: AnimatedSwitcher(
-                duration: Motion.of(context, Motion.fast),
-                child: Icon(
-                  isCompleted
-                      ? PhosphorIconsBold.check
-                      : isCurrent
-                          ? status.filledIcon
-                          : status.icon,
-                  key: ValueKey('${status.name}-$isCompleted-$isCurrent'),
-                  size: isCurrent ? 20 : 17,
-                  color: iconColor,
+              child: Center(
+                child: AnimatedSwitcher(
+                  duration: Motion.of(context, Motion.fast),
+                  child: Icon(
+                    isCompleted
+                        ? PhosphorIconsBold.check
+                        : isCurrent
+                            ? status.filledIcon
+                            : status.icon,
+                    key: ValueKey('${status.name}-$isCompleted-$isCurrent'),
+                    size: isCurrent ? 20 : 17,
+                    color: iconColor,
+                  ),
                 ),
               ),
             ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            status.label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: isCurrent ? FontWeight.w700 : FontWeight.w500,
-              color: isCurrent
-                  ? scheme.onSurface
-                  : scheme.onSurfaceVariant,
+            const SizedBox(height: 6),
+            Text(
+              status.label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: isCurrent ? FontWeight.w700 : FontWeight.w500,
+                color: isCurrent
+                    ? scheme.onSurface
+                    : scheme.onSurfaceVariant,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

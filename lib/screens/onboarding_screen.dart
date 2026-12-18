@@ -138,23 +138,26 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               padding: const EdgeInsets.fromLTRB(24, 8, 24, 28),
               child: Column(
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      for (var i = 0; i < _pages.length; i++)
-                        AnimatedContainer(
-                          duration: Motion.of(context, Motion.fast),
-                          margin: const EdgeInsets.symmetric(horizontal: 4),
-                          height: 8,
-                          width: i == _pageIndex ? 26 : 8,
-                          decoration: BoxDecoration(
-                            color: i == _pageIndex
-                                ? scheme.primary
-                                : scheme.outlineVariant,
-                            borderRadius: BorderRadius.circular(99),
+                  Semantics(
+                    label: 'Onboarding step ${_pageIndex + 1} of ${_pages.length}',
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        for (var i = 0; i < _pages.length; i++)
+                          AnimatedContainer(
+                            duration: Motion.of(context, Motion.fast),
+                            margin: const EdgeInsets.symmetric(horizontal: 4),
+                            height: 8,
+                            width: i == _pageIndex ? 26 : 8,
+                            decoration: BoxDecoration(
+                              color: i == _pageIndex
+                                  ? scheme.primary
+                                  : scheme.outlineVariant,
+                              borderRadius: BorderRadius.circular(99),
+                            ),
                           ),
-                        ),
-                    ],
+                      ],
+                    ),
                   ),
                   const SizedBox(height: 22),
                   PressScale(

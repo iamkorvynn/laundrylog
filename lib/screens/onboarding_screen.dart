@@ -319,15 +319,17 @@ class _OnboardingSlide extends StatelessWidget {
           .slideY(begin: 0.08, end: 0, duration: Motion.standard);
     }
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          art,
-          const SizedBox(height: 28),
-          copy,
-        ],
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            art,
+            const SizedBox(height: 24),
+            copy,
+          ],
+        ),
       ),
     );
   }
